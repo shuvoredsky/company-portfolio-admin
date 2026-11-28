@@ -43,4 +43,9 @@ export const queryKeys = {
     list: (params: ContactListParams) => ['contacts', 'list', params] as const,
     detail: (id: string) => ['contacts', 'detail', id] as const,
   },
+  settings: {
+    all: ['settings'] as const,
+    public: ['settings', 'public'] as const,
+    admin: ['settings', 'admin'] as const,
+  },
 } as const;

@@ -408,12 +408,16 @@ export function ApplicationsManager() {
                         <p className="break-words font-medium text-foreground">
                           {app.name}
                         </p>
-                        <p className="break-all text-xs text-muted-foreground">
-                          {app.email}
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          {app.phone}
-                        </p>
+                        {app.email ? (
+                          <p className="break-all text-xs text-muted-foreground">
+                            {app.email}
+                          </p>
+                        ) : null}
+                        {app.phone ? (
+                          <p className="text-xs text-muted-foreground">
+                            {app.phone}
+                          </p>
+                        ) : null}
                         {app.note ? (
                           <p className="mt-1 line-clamp-2 break-words text-xs text-muted-foreground">
                             {app.note}
@@ -500,11 +504,14 @@ export function ApplicationsManager() {
                     <p className="break-words text-base font-semibold text-foreground">
                       {app.name}
                     </p>
-                    <p className="break-all text-xs text-muted-foreground">
-                      {app.email}
-                    </p>
+                    {app.email ? (
+                      <p className="break-all text-xs text-muted-foreground">
+                        {app.email}
+                      </p>
+                    ) : null}
                     <p className="text-xs text-muted-foreground">
-                      {app.phone} &middot; {formatDate(app.createdAt)}
+                      {app.phone ? `${app.phone} · ` : ''}
+                      {formatDate(app.createdAt)}
                     </p>
                     {app.note ? (
                       <p className="line-clamp-2 break-words pt-1 text-xs text-muted-foreground">

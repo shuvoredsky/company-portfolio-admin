@@ -1,7 +1,6 @@
 /**
- * Single source of truth for company branding across the Admin Dashboard.
- * Edit ONLY this file to rename the company everywhere (navbar, login page,
- * browser tab titles, and metadata).
+ * Fallback branding configuration for the Admin Dashboard.
+ * Values saved in Dashboard → Settings override these fallbacks at runtime.
  */
 export const siteConfig = {
   brandName: 'Company Name',

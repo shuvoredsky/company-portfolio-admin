@@ -56,6 +56,7 @@ src/
         ├── networks.ts               # getNetworks (/admin/all), getNetworkById (/admin/:id), createNetwork, updateNetwork, deleteNetwork
         ├── recruitments.ts           # getAdminRecruitments, createRecruitment, updateRecruitment, deleteRecruitment
         ├── applications.ts           # getApplications (/admin/all), getApplicationById (/admin/:id), createApplication, updateApplication, deleteApplication
+        ├── settings.ts               # getPublicSettings (/settings), getAdminSettings (/settings/admin), saveSettings (PUT /settings/admin)
         └── contacts.ts               # getContacts, getContactById, markContactRead, deleteContact
 ```
 
@@ -112,6 +113,7 @@ src/
 | **Prompt 3** | Blog Management (CRUD + search + pagination + image) + Recruitment Management (CRUD + toggle active) | **Done** |
 | **Prompt 4** | Contact Messages Inbox (filter/search/read/delete), Banner Recheck, Networks Management, Single Light/Dark Theme Toggle, Final Polish | **Done** |
 | **Prompt 5** | Applications Status Tracking Management (`/dashboard/applications`: CRUD, manual uppercase serial entry, public applicant note with privacy warning, copy serial, quick status toggle with optimistic updates, filters & search) | **Done** |
+| **Prompt 6** | Site Settings Management (`/dashboard/settings`: company name, logo upload/remove, showNameWithLogo toggle, address/phone/email) & dynamic `<Brand />` with `siteConfig` fallback | **Done** |
 
 > **Next Step:** Public Client Frontend (`company-client`, Next.js).
 

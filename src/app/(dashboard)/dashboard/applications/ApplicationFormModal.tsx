@@ -58,15 +58,19 @@ const applicationSchema = z.object({
     .trim()
     .toLowerCase()
     .max(254, 'Email must not exceed 254 characters')
-    .email('Please enter a valid email address'),
+    .refine((val) => val === '' || z.string().email().safeParse(val).success, {
+      message: 'Please enter a valid email address',
+    }),
   phone: z
     .string()
     .trim()
-    .min(6, 'Phone must be at least 6 characters')
     .max(20, 'Phone must not exceed 20 characters')
-    .regex(
-      PHONE_REGEX,
-      'Phone may only contain digits, spaces, +, -, and parentheses',
+    .refine(
+      (val) => val === '' || (val.length >= 6 && PHONE_REGEX.test(val)),
+      {
+        message:
+          'Phone must be 6–20 chars (digits, spaces, +, -, and parentheses only)',
+      },
     ),
   status: z.enum(['pending', 'approved', 'rejected']),
   passportNumber: z
@@ -157,8 +161,8 @@ export function ApplicationFormModal({
       reset({
         serialNumber: editing.serialNumber,
         name: editing.name,
-        email: editing.email,
-        phone: editing.phone,
+        email: editing.email ?? '',
+        phone: editing.phone ?? '',
         status: editing.status,
         passportNumber: editing.passportNumber ?? '',
         visaStatus: editing.visaStatus ?? '',
@@ -202,9 +206,9 @@ export function ApplicationFormModal({
       const payload: CreateApplicationPayload = {
         serialNumber: values.serialNumber,
         name: values.name,
-        email: values.email,
-        phone: values.phone,
         status: values.status,
+        ...(values.email ? { email: values.email } : {}),
+        ...(values.phone ? { phone: values.phone } : {}),
         ...(values.passportNumber ? { passportNumber: values.passportNumber } : {}),
         ...(values.visaStatus ? { visaStatus: values.visaStatus } : {}),
         ...(values.note ? { note: values.note } : {}),
@@ -311,8 +315,7 @@ export function ApplicationFormModal({
 
           <FormField
             id="app-email"
-            label="Email Address"
-            required
+            label="Email Address (optional)"
             error={errors.email?.message}
           >
             <Input
@@ -328,8 +331,7 @@ export function ApplicationFormModal({
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField
             id="app-phone"
-            label="Phone Number"
-            required
+            label="Phone Number (optional)"
             error={errors.phone?.message}
           >
             <Input

@@ -30,19 +30,10 @@ See [PLAN.md](./PLAN.md) for the full architecture and roadmap.
 - `npm start` — Start production server on port `3001`
 - `npm run lint` — Run ESLint
 
-## Mini-Guide: How to Rename the Company
+## Mini-Guide: How to Rename the Company & Update Logo
 
-Edit **only** `src/config/site.ts`:
-```ts
-export const siteConfig = {
-  brandName: 'Your Agriculture Co.',
-  brandShortName: 'YA',
-  adminTitle: 'Admin Panel',
-  tagline: 'Your tagline here.',
-  description: 'Your description here.',
-} as const;
-```
-Every page `<title>`, navbar brand, login page, and metadata updates automatically. To swap the text/icon logo for an image later, follow the comment at the top of `src/components/common/Brand.tsx`.
+1. **Recommended (runtime via Dashboard):** Open **Dashboard → Settings** (`/dashboard/settings`) to update the company name, logo (JPEG/PNG/WebP), address, phone, email, and whether the company name displays next to the logo. Changes take effect immediately in the admin panel and within ~60s on the public client site.
+2. **Fallback defaults (`src/config/site.ts`):** Values in `src/config/site.ts` act as the fallback before settings are saved (and for static browser tab title templates). Edit `src/config/site.ts` to customize the default fallback brand.
 
 ## Mini-Guide: How to Change Brand Colors
 

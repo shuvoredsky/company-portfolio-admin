@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { PanelLeftClose, PanelLeftOpen, Sprout, X } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
 import { Brand } from '@/components/common/Brand';
 import { Badge } from '@/components/ui/Badge';
 import { dashboardNavItems } from '@/config/navigation';
@@ -165,9 +165,9 @@ export function Sidebar({
             <Link
               href="/dashboard"
               aria-label={siteConfig.brandName}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <Sprout className="h-5 w-5" aria-hidden="true" />
+              <Brand iconOnly />
             </Link>
           ) : (
             <Link

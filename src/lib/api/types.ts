@@ -173,8 +173,8 @@ export interface Application {
   _id: string;
   serialNumber: string;
   name: string;
-  email: string;
-  phone: string;
+  email?: string;
+  phone?: string;
   note?: string;
   passportNumber?: string;
   visaStatus?: string;
@@ -193,8 +193,8 @@ export interface ApplicationListParams {
 export interface CreateApplicationPayload {
   serialNumber: string;
   name: string;
-  email: string;
-  phone: string;
+  email?: string;
+  phone?: string;
   note?: string;
   passportNumber?: string;
   visaStatus?: string;
@@ -210,4 +210,27 @@ export interface UpdateApplicationPayload {
   passportNumber?: string;
   visaStatus?: string;
   status?: ApplicationStatus;
+}
+
+export interface PublicSiteSettings {
+  companyName: string | null;
+  logo: { url: string } | null;
+  showNameWithLogo: boolean | null;
+  address: string | null;
+  phone: string | null;
+  email: string | null;
+  updatedAt: string | null;
+}
+
+export interface AdminSiteSettings {
+  _id: string;
+  key: 'site';
+  companyName: string;
+  logo?: CloudinaryImage;
+  showNameWithLogo: boolean;
+  address?: string;
+  phone?: string;
+  email?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }

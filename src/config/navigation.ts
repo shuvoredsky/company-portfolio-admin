@@ -6,6 +6,7 @@ import {
   Image as ImageIcon,
   LayoutDashboard,
   Mail,
+  Settings,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -52,5 +53,10 @@ export const dashboardNavItems: readonly NavItem[] = [
     href: '/dashboard/contacts',
     icon: Mail,
     badgeKey: 'unreadContacts',
+  },
+  {
+    label: 'Settings',
+    href: '/dashboard/settings',
+    icon: Settings,
   },
 ] as const;
