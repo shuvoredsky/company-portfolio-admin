@@ -23,3 +23,4 @@ export function useSiteSettings() {
     showNameWithLogo: settings?.showNameWithLogo ?? true,
   };
 }
+
