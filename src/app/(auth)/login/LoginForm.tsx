@@ -22,6 +22,7 @@ import { FormField } from '@/components/ui/FormField';
 import { Input } from '@/components/ui/Input';
 import { siteConfig } from '@/config/site';
 import { useAuth } from '@/hooks/useAuth';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { ApiError } from '@/lib/api/types';
 
 const loginSchema = z.object({
@@ -37,6 +38,7 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 
 export function LoginForm() {
   const { isAuthenticated, isLoading: authLoading, login } = useAuth();
+  const { brandName } = useSiteSettings();
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -113,7 +115,7 @@ export function LoginForm() {
             <span>{siteConfig.adminTitle}</span>
           </div>
           <h1 className="text-3xl leading-tight font-bold tracking-tight xl:text-4xl">
-            Manage {siteConfig.brandName} with confidence.
+            Manage {brandName} with confidence.
           </h1>
           <p className="text-sm leading-relaxed text-primary-foreground/85 xl:text-base">
             {siteConfig.tagline}
@@ -121,7 +123,7 @@ export function LoginForm() {
         </div>
 
         <p className="relative z-10 text-xs text-primary-foreground/75">
-          &copy; {new Date().getFullYear()} {siteConfig.brandName}. Authorized
+          &copy; {new Date().getFullYear()} {brandName}. Authorized
           administrators only.
         </p>
       </aside>
@@ -141,7 +143,7 @@ export function LoginForm() {
               <CardTitle className="text-2xl font-bold">Admin Login</CardTitle>
               <CardDescription>
                 Sign in with your administrator credentials to access{' '}
-                {siteConfig.brandName}.
+                {brandName}.
               </CardDescription>
             </CardHeader>
 

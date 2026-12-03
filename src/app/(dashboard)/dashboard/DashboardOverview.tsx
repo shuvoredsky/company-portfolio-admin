@@ -25,8 +25,8 @@ import {
   CardTitle,
 } from '@/components/ui/Card';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { siteConfig } from '@/config/site';
 import { useAuth } from '@/hooks/useAuth';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { statsApi } from '@/lib/api/stats';
 import { ApiError } from '@/lib/api/types';
 import { queryKeys } from '@/lib/queryKeys';
@@ -44,6 +44,7 @@ function formatDate(isoDate?: string): string {
 
 export function DashboardOverview() {
   const { user } = useAuth();
+  const { brandName } = useSiteSettings();
 
   const { data, isPending, isError, error, refetch } = useQuery({
     queryKey: queryKeys.stats.admin,
@@ -98,7 +99,7 @@ export function DashboardOverview() {
     <section className="space-y-6">
       <PageHeader
         title={`Welcome back${user?.name ? `, ${user.name}` : ''}`}
-        description={`Overview of your ${siteConfig.brandName} content and recent visitor inquiries.`}
+        description={`Overview of your ${brandName} content and recent visitor inquiries.`}
       />
 
       {isError ? (

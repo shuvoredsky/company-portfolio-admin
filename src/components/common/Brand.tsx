@@ -4,12 +4,11 @@
  * Dynamic Brand component powered by Site Settings (GET /api/v1/settings).
  * Values saved in Dashboard → Settings override the fallbacks from src/config/site.ts.
  */
+import { useState } from 'react';
 import Image from 'next/image';
-import { useQuery } from '@tanstack/react-query';
 import { Sprout } from 'lucide-react';
 import { siteConfig } from '@/config/site';
-import { settingsApi } from '@/lib/api/settings';
-import { queryKeys } from '@/lib/queryKeys';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { cn } from '@/lib/utils';
 
 export interface BrandProps {
@@ -27,29 +26,31 @@ export function Brand({
   iconOnly = false,
   className,
 }: BrandProps) {
-  const { data } = useQuery({
-    queryKey: queryKeys.settings.public,
-    queryFn: settingsApi.getPublicSettings,
-    staleTime: 60 * 1000,
-    retry: false,
-    refetchOnWindowFocus: false,
-  });
+  const { brandName, logoUrl, showNameWithLogo } = useSiteSettings();
+  const [failedLogoUrl, setFailedLogoUrl] = useState<string | null>(null);
 
-  const settings = data?.data;
-  const brandName = settings?.companyName?.trim() || siteConfig.brandName;
-  const logoUrl = settings?.logo?.url || null;
-  const showNameWithLogo = settings?.showNameWithLogo ?? true;
-  const shouldShowName = !iconOnly && (!logoUrl || showNameWithLogo);
+  const hasValidLogo = Boolean(logoUrl && failedLogoUrl !== logoUrl);
+  const shouldShowName = !iconOnly && (!hasValidLogo || showNameWithLogo);
 
-  const logoElement = logoUrl ? (
-    <span className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-card/90 ring-1 ring-border/60">
+  const logoElement = hasValidLogo && logoUrl ? (
+    <span
+      className={cn(
+        'relative inline-flex h-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-card px-1.5 py-1 shadow-xs ring-1',
+        inverted ? 'ring-primary-foreground/20' : 'ring-border/70',
+        iconOnly && 'w-9 px-0.5',
+      )}
+    >
       <Image
         src={logoUrl}
         alt={brandName}
-        width={36}
-        height={36}
-        sizes="36px"
-        className="h-9 w-9 object-contain"
+        width={120}
+        height={32}
+        sizes={iconOnly ? '36px' : '120px'}
+        onError={() => setFailedLogoUrl(logoUrl)}
+        className={cn(
+          'h-7 object-contain',
+          iconOnly ? 'w-7' : 'w-auto max-w-[112px]',
+        )}
       />
     </span>
   ) : (
